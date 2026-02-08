@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/webp" href="icon.webp">
+  <title>preciosa</title>
+
+  <style>
+    body {
+    margin: 0;
+    height: 100vh;
+    font-family: system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111;
+    color: #fff;
+
+    /* ✨ Smooth transition */
+    transition: background-color 0.6s ease;
+    }
+
+    body.pink {
+    background: #ff4f9a;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+    }
+
+    button {
+    font-size: 2rem;
+    padding: 0.5rem 1rem;
+    background: #222;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+
+    transition: background-color 0.4s ease, transform 0.2s ease;
+    }
+
+    body.pink button {
+    background: #ff7eb9;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .text {
+      min-width: 200px;
+      text-align: center;
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      word-break: break-word;
+    }
+
+    /* Mobile layout */
+    @media (max-width: 600px) {
+      .container {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <button id="left">◀</button>
+    <div class="text" id="output"></div>
+    <button id="right">▶</button>
+  </div>
+
+  <script>
+        // 🔒 Set your base message here
+        const BASE_TEXT = "¿Te gustaría ser mi San Valentín?";
+
+        // 👇 Custom alphabet (you can modify this)
+        const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz¿?¡!., ";
+
+        let shift = -8;
+
+        const output = document.getElementById("output");
+        const leftBtn = document.getElementById("left");
+        const rightBtn = document.getElementById("right");
+
+        function shiftChar(char, amount) {
+        const index = ALPHABET.indexOf(char);
+
+        if (index === -1) return char; // if not in alphabet, keep as is
+
+        const newIndex =
+            ((index + amount) % ALPHABET.length + ALPHABET.length) % ALPHABET.length;
+
+        return ALPHABET[newIndex];
+        }
+
+        function render() {
+        output.textContent = BASE_TEXT
+            .split("")
+            .map(c => shiftChar(c, shift))
+            .join("");
+
+        // 💖 Pink background when shift is 0
+        if (shift === 0) {
+            document.body.classList.add("pink");
+        } else {
+            document.body.classList.remove("pink");
+        }
+        }
+
+        leftBtn.onclick = () => {
+        shift--;
+        render();
+        };
+
+        rightBtn.onclick = () => {
+        shift++;
+        render();
+        };
+
+        render();
+
+  </script>
+
+</body>
+</html>
